@@ -1,0 +1,72 @@
+name: 'instagram_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'instagram_analytics'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  instagram_analytics:
+    +materialized: view
+
+seeds:
+  instagram_analytics:
+    +schema: raw_data
+    MEDIA_HISTORY:
+      +alias: media_history
+      +column_types:
+        USER_ID: bigint
+        IS_STORY: boolean
+        CAROUSEL_ALBUM_ID: bigint
+        ID: bigint
+        MEDIA_TYPE: varchar
+        MEDIA_PRODUCT_TYPE: varchar
+        CREATED_TIME: timestamp
+    MEDIA_INSIGHTS:
+      +alias: media_insights
+      +column_types:
+        ID: bigint
+        LIKE_COUNT: integer
+        COMMENT_COUNT: integer
+        VIDEO_VIEWS: integer
+        VIDEO_PHOTO_IMPRESSIONS: integer
+        VIDEO_PHOTO_REACH: integer
+        VIDEO_PHOTO_SAVED: integer
+        VIDEO_PHOTO_ENGAGEMENT: integer
+        VIDEO_PHOTO_VIEWS: integer
+        VIDEO_PHOTO_SHARES: integer
+        CAROUSEL_ALBUM_SHARES: integer
+        CAROUSEL_ALBUM_VIEWS: integer
+        CAROUSEL_ALBUM_ENGAGEMENT: integer
+        CAROUSEL_ALBUM_IMPRESSIONS: integer
+        CAROUSEL_ALBUM_REACH: integer
+        CAROUSEL_ALBUM_SAVED: integer
+        CAROUSEL_ALBUM_VIDEO_VIEWS: integer
+        STORY_IMPRESSIONS: integer
+        STORY_SHARES: integer
+        STORY_REACH: integer
+        STORY_VIEWS: integer
+        STORY_EXITS: integer
+        STORY_REPLIES: integer
+        STORY_TAPS_BACK: integer
+        STORY_TAPS_FORWARD: integer
+        STORY_SWIPE_FORWARD: integer
+        NAVIGATION: integer
+        REEL_REACH: integer
+        REEL_SAVED: integer
+        REEL_AGGREGATED_ALL_PLAYS_COUNT: integer
+        REEL_CLIPS_REPLAYS_COUNT: integer
+        REEL_COMMENTS: integer
+        REEL_LIKES: integer
+        REEL_PLAYS: integer
+        REEL_SHARES: integer
+        REEL_TOTAL_INTERACTIONS: integer
+        REEL_VIEWS: integer
+        TIMESTAMP: timestamp

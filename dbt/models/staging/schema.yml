@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: instagram_analytics
+    schema: analytics_raw_data
+    tables:
+      - name: media_history
+        description: Konten media yang telah dipublikasikan
+      - name: media_insights
+        description: Metrik postingan yang telah dipublikasikan
